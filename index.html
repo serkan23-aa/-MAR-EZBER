@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İmar Ustası – Günlük Ezber</title>
+<style>
+:root{--bg:#0a111f;--card:#121c31;--ink:#f4efe4;--mut:#8f9bb4;--ac:#d9b061;--ac2:#4fd1a5;--bad:#ff7b91;--line:rgba(255,255,255,.09);--okbg:rgba(79,209,165,.14);--nobg:rgba(255,123,145,.14);--tip:rgba(217,176,97,.12);--gold:linear-gradient(135deg,#f3d58f,#c99a45);--btn:#1b1406;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f1e6;--card:#fffdf7;--ink:#1a2236;--mut:#6d7589;--ac:#9c6b14;--ac2:#1d8a64;--bad:#c92a55;--line:rgba(26,34,54,.1);--okbg:rgba(29,138,100,.1);--nobg:rgba(201,42,85,.08);--tip:rgba(156,107,20,.09);--gold:linear-gradient(135deg,#dcaa4c,#a8741a);--btn:#fff;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f1e6;--card:#fffdf7;--ink:#1a2236;--mut:#6d7589;--ac:#9c6b14;--ac2:#1d8a64;--bad:#c92a55;--line:rgba(26,34,54,.1);--okbg:rgba(29,138,100,.1);--nobg:rgba(201,42,85,.08);--tip:rgba(156,107,20,.09);--gold:linear-gradient(135deg,#dcaa4c,#a8741a);--btn:#fff;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(900px 520px at 85% -10%,rgba(217,176,97,.14),transparent 60%),radial-gradient(700px 500px at -10% 35%,rgba(79,209,165,.07),transparent 60%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(circle at 50% 0,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 0,#000,transparent 70%);opacity:.6}
+#app{position:relative;max-width:480px;margin:0 auto;padding:22px 18px 48px}
+h1,h2,.ans{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
+h1{margin:4px 0 14px;font-size:34px}h2{font-size:23px;line-height:1.3;margin:10px 0}p{margin:8px 0;line-height:1.5}.mut{color:var(--mut);font-size:14px}.c{text-align:center}
+.eb{font-size:11px;letter-spacing:.18em;color:var(--ac);font-weight:700}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:16px;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.hero{text-align:center;border-color:rgba(217,176,97,.35);background:linear-gradient(180deg,rgba(217,176,97,.10),transparent 60%),var(--card)}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;margin:2px auto 12px;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--line) 0)}
+.ring span{width:88px;height:88px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:42px}
+.big{font-size:56px;line-height:1.1}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.st div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 6px;text-align:center}.st b{display:block;font-size:19px}.st small{color:var(--mut);font-size:11px;letter-spacing:.04em}
+.chip{display:inline-block;background:var(--tip);color:var(--ac);border-radius:99px;padding:5px 13px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;background:var(--gold);color:var(--btn);font:700 16px system-ui,sans-serif;letter-spacing:.02em;margin-top:16px;box-shadow:0 10px 24px -10px rgba(201,154,69,.7)}
+.btn:active{transform:scale(.98)}.alt{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.ans{font-size:36px;color:var(--ac);text-align:center;margin:18px 0;animation:pop .4s}
+.tip{background:var(--tip);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;margin-top:10px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);color:var(--ink);font:500 16px system-ui,sans-serif}
+.lt{flex:none;width:28px;height:28px;border-radius:9px;background:var(--tip);color:var(--ac);display:grid;place-items:center;font:700 13px system-ui,sans-serif;font-style:normal}
+.opt.ok{border-color:var(--ac2);background:var(--okbg)}.opt.no{border-color:var(--bad);background:var(--nobg)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+.top{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}.back{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;width:40px;height:40px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.t{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 10px system-ui,sans-serif;padding:0;gap:1px}
+.t b{font-size:18px}.t.test{border-style:dashed}.t.done{background:var(--tip);border-color:var(--ac);color:var(--ac)}.t.now{border-color:var(--ac);color:var(--ink);box-shadow:0 0 0 3px rgba(217,176,97,.25);animation:pulse 1.6s infinite}.t.lock{opacity:.35}
+.cf{position:fixed;top:-30px;font-size:26px;pointer-events:none;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(420deg)}}@keyframes pop{from{transform:scale(.7);opacity:0}}@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(217,176,97,.08)}}
+.ft{margin-top:24px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:8px}.ft button{border:0;background:none;color:var(--mut);text-decoration:underline;font:inherit}
+#app{padding-bottom:104px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.hd h1{margin-bottom:6px}
+.th{flex:none;width:44px;height:44px;border-radius:15px;border:1px solid var(--line);background:var(--card);font-size:20px}
+.hd2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.sf{font-family:Georgia,"Times New Roman",serif;font-size:18px}
+.sel{background:var(--tip);color:var(--ac);border:0;border-radius:99px;padding:6px 12px;font:700 13px system-ui,sans-serif}
+.wxm{display:flex;align-items:center;gap:14px;margin:6px 0 10px}.wxm .e{font-size:52px}.wxm .tp{font:700 40px Georgia,serif;line-height:1}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.days div{background:var(--tip);border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;color:var(--mut)}.days b{display:block;font-size:20px;color:var(--ink)}
+.ni{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;color:var(--ink);font:inherit}.ni:first-of-type{border-top:0}
+.ni b{display:block;font-size:15px;line-height:1.4;font-weight:600}.ni small{color:var(--mut);font-size:12px}
+.seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:5px}.seg button{flex:1;border:0;border-radius:14px;padding:10px;background:none;color:var(--mut);font:600 14px system-ui,sans-serif}.seg .on{background:var(--tip);color:var(--ac)}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;background:linear-gradient(transparent,var(--bg) 40%)}
+.nv{display:flex;gap:4px;width:100%;max-width:448px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.nv button{flex:1;border:0;border-radius:18px;padding:8px 4px;background:none;color:var(--mut);font:600 11px system-ui,sans-serif}.nv span{display:block;font-size:20px}.nv .on{background:var(--tip);color:var(--ac)}
+</style></head><body><div id="app"></div>
+<script>
+const D=[
+["🧩","Tanımlar",[
+["Asma kat, ait olduğu bağımsız bölümün en az kaçı olmalı?","1/3","Üçte bir: asma kat ‘mini’ olamaz",["1/2","1/4","1/5"]],
+["Asma katın iç yüksekliği en az?","2.40 m","Yola bakan cepheye merdivenle birlikte en çok 3.00 m yaklaşır"],
+["Atrium: karşılıklı iki uzun kenar arası en az?","3.00 m","Atrium = 3 metrelik gökyüzü"],
+["Avlunun kısa kenarı en az?","5.00 m","Avlu geniştir: 5 m"],
+["Çardak (kameriye), bina bahçesinin en çok yüzde kaçı?","%5"]]],
+["📐","Parsel ölçüleri",[
+["4 katlı konutta, bitişik nizam min parsel genişliği?","6.00 m"],
+["10+ katlı, bitişik nizam min parsel genişliği?","12.00 m","4 kat → 6, 10 kat → 12"],
+["5–9 kat arası, her ilave kat için genişliğe eklenen?","60 cm","Her kat +60 cm"],
+["Konut parselinde ön bahçesiz nizamda min derinlik?","13.00 m","On üç: uğursuz ama şart!"],
+["Akaryakıt istasyonu min parsel genişliği/derinliği?","40.00 m","Sanayi 30, akaryakıt 40"]]],
+["🛣️","Yol → kat adedi",[
+["Yol ≤ 7 m ise en çok kaç kat?","2 kat","Tablo: 2-3-4-5-6-8-10-14-18"],
+["Yol 10–12 m ise en çok kaç kat?","4 kat"],
+["Yol 15–20 m ise en çok kaç kat?","6 kat"],
+["Yol 20–25 m ise en çok kaç kat?","8 kat"],
+["Yol 25–35 m ise en çok kaç kat?","10 kat"],
+["Yol 50 m’den geniş ise en çok kaç kat?","18 kat","Zirve: 18"]]],
+["📍","Kotlandırma",[
+["Planda aksi yoksa kotlandırma esası nedir?","Yoldan","",["Tabii zeminden","Parsel ortasından","Köşeden"]],
+["Tretuvar, yol seviyesinin (kırmızı kot) kaç üstüdür?","0.18 m","18 cm bordür"],
+["Zemin kat kotu en çok kaç m yükselirse kademe şart?","3.50 m"],
+["Her kademe cephe boyunca en az kaç m?","4.50 m"],
+["Tabii zemin yoldan yüksekse, ön bahçe en az kaç m iken tabii zeminden kot verilir?","10.00 m","Yüksekte 10, aşağıda 12"]]],
+["🏠","Taban alanı & emsal",[
+["Taban alanı hangi alan üzerinden hesaplanır?","Net imar parseli","",["Brüt arsa alanı","Tapu alanı","Yapı inşaat alanı"]],
+["Bekçi/kontrol kulübesi, en çok kaç m² ise taban alanına girmez?","6 m²"],
+["Kameriye, pergola vb. bahçe alanının en çok kaçı (taban dışı)?","%20","Balkon da net alanın %20’sine kadar emsal dışı"],
+["Zorunlu kapıcı dairesinden emsal dışı kalan toplam?","70 m²"],
+["Bodrumdaki ortak sosyal alanlar emsal alanının en çok yüzde kaçı (+1000 m²) emsal dışı?","%5"]]],
+["🌳","Bahçe mesafeleri",[
+["Ön bahçe en az?","5.00 m"],
+["Yan ve arka bahçe en az?","3.00 m","5 - 3 - 3"],
+["4 katın üzerindeki her kat için yan/arka bahçeye eklenen?","0.50 m"],
+["Bina 60.50 m ve üzeriyse parsel sınırından en az çekme?","15.00 m"],
+["Zemine oturan alan dışında kalan her kaç m² için 1 ağaç dikilir?","30 m²"]]],
+["📏","Kat yükseklikleri",[
+["Konut bölgesinde normal kat yüksekliği en çok?","3.60 m"],
+["Zemininde ticaret yapılabilen konut bölgesinde zemin kat en çok?","4.50 m"],
+["Asma katlı zemin kat (ticaret) en çok?","5.50 m"],
+["İskân edilen katların iç yüksekliği en az?","2.60 m"],
+["Banyo, WC, kiler, merdiven altı iç yüksekliği en az inebilir?","2.20 m","Yaşam 2.60, ıslak/servis 2.20"]]],
+["🛋️","Piyes ölçüleri",[
+["Oturma odası: dar kenar · net alan?","3.00 m · 12.00 m²","3 × 12"],
+["Yatak odası: dar kenar · net alan?","2.50 m · 9.00 m²"],
+["Mutfak: dar kenar · net alan?","1.50 m · 3.30 m²"],
+["Banyo: dar kenar · net alan?","1.50 m · 3.00 m²"],
+["WC: dar kenar · net alan?","1.00 m · 1.20 m²"],
+["Hol ve koridor genişliği en az?","1.20 m"]]],
+["♿","Giriş & rampa",[
+["Umumi binalarda bina giriş koridoru en az?","2.20 m"],
+["Diğer binalarda giriş koridoru en az?","1.50 m"],
+["Ön bahçeden girişte bordürden en çok ne kadar inilir/çıkılır?","2.00 m","Ön bahçe ≥ 10 m ise"],
+["15 cm’ye kadar yükseklikteki rampanın en fazla eğimi?","%8","1:12 = %8; 100 cm üstü 1:20 = %5",["%5","%6","%7"]],
+["Rampa küpeşte çapı?","32–45 mm","",["25–40 mm","20–32 mm","40–55 mm"]]]],
+["🪜","Merdiven",[
+["Konutlarda ortak merdiven kolu genişliği en az?","1.20 m","Daire içi 1.00 m, diğer yapılar 1.50 m"],
+["Asansörsüz binada basamak yüksekliği en çok?","0.16 m"],
+["Asansörlü binada basamak yüksekliği en çok?","0.18 m","Asansör varsa +2 cm"],
+["Basamak genişliği formülü?","2a + b = 60–64","a yükseklik, b genişlik (min 0.27 m)",["a + b = 60–64","2a + b = 45–50","a + 2b = 60–64"]],
+["Yüksekliği kaç m’den az olan merdiven altları kapatılır?","1.80 m"]]],
+["💡","Işıklık & baca",[
+["1–6 katlı binada ışıklık: dar kenar · alan en az?","1.50 m · 4.50 m²"],
+["7+ katlı binada ışıklık: dar kenar · alan en az?","2.00 m · 9.00 m²"],
+["Hava bacası asgari ölçüsü?","0.60 × 0.60 m","",["0.50 × 0.50 m","0.80 × 0.80 m","0.60 × 1.00 m"]],
+["Asgari ışıklıktan her katta en çok kaç piyes faydalanır?","4 piyes"],
+["Hava bacalarından hangi tesisat geçirilemez?","Elektrik ve doğalgaz","",["Su ve kalorifer","Yalnız doğalgaz","Telefon ve internet"]]]],
+["🛗","Asansör",[
+["Kaç katlı binada asansör tesisi zorunlu?","4 ve üzeri","3 katta sadece yer bırakılır"],
+["Tek asansörlü binada kabin: dar kenar · alan en az?","1.20 m · 1.80 m²"],
+["Asansör kapısı net geçiş genişliği en az?","0.90 m"],
+["Zemin üstünde kaç konuttan fazlasında en az 2 asansör gerekir?","20 konut"],
+["10+ katlı binada sedye asansörü alanı en az?","2.52 m²","Dar kenar 1.20 m, kapı 1.10 m"]]],
+["🏗️","Çatı · çıkma · duvar",[
+["Çatı mahya yüksekliği en çok?","5.00 m"],
+["Merdiven evi/ışıklık çatı örtüsünü en çok ne kadar aşar?","0.60 m"],
+["Teras çatı parapeti?","1.10 m"],
+["Çıkma, yol cephesinde yaklaşma sınırından en çok ne kadar taşar?","1.50 m","Saçak: 1.00 m"],
+["Çıkma altı ile zemin arası dik mesafe en az?","2.40 m"],
+["Yol cephesinde bahçe duvarı en çok?","0.50 m","Yol gerisinde 1.50 m, parmaklık 1.00 m"]]],
+["📜","Ruhsat & iskân",[
+["Yapı ruhsat süresi?","5 yıl"],
+["Ruhsattan sonra kaç yıl içinde inşaata başlanmazsa ruhsatsız sayılır?","2 yıl"],
+["Ruhsat süresi en çok kaç kez yenilenebilir?","2 kere"],
+["Uygun yapıya kullanma izin belgesi kaç gün içinde düzenlenir?","30 gün"],
+["Katı yakıtlı binada bağımsız bölüm başına odunluk/kömürlük?","5–10 m²","",["3–6 m²","8–15 m²","10–20 m²"]]]]
+];
+const P=[];D.forEach((d,i)=>d[2].forEach(f=>P.push({q:f[0],a:f[1],t:f[2]||"",w:f[3],d:i})));
+const E=s=>document.getElementById(s),shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let S={start:null,done:{},xp:0,all:false},V={v:"main"};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("imar")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("imar",JSON.stringify(S))}catch(e){}};
+const mid=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const dayNow=()=>S.start?Math.round((mid()-S.start)/864e5)+1:0;
+const LV=[[0,"Çırak 🪵"],[150,"Stajyer Mimar 📐"],[400,"Mimar 🏛️"],[800,"Başmimar 🏗️"],[1300,"İmar Ustası 👑"]];
+const rank=()=>LV.filter(l=>S.xp>=l[0]).pop();
+const streak=()=>{let n=Math.min(dayNow(),24);if(!S.done[n])n--;let c=0;while(n>0&&S.done[n]){c++;n--}return c};
+const info=d=>d<=14?{e:D[d-1][0],t:D[d-1][1]}:{e:d==24?"👑":"🎯",t:d==24?"Final Boss":"Test günü "+(d-14)};
+const key=a=>a.replace(/\d+(?:\.\d+)?/g,"#");
+function opts(f){
+ let w=f.w?f.w.slice():[...new Set(P.filter(p=>p.a!==f.a&&key(p.a)==key(f.a)).map(p=>p.a))];
+ w=shuf(w);
+ if(w.length<3){const m=f.a.match(/\d+(?:\.\d+)?/);if(m){const n=+m[0],dec=(m[0].split(".")[1]||"").length,s=dec?(n<1?.1:.5):(n>=10?5:1);
+  [n-s,n+s,n+2*s,n+3*s].forEach(v=>{const r=f.a.replace(m[0],v.toFixed(dec));if(v>0&&r!==f.a&&!w.includes(r)&&w.length<3)w.push(r)})}}
+ shuf(P).forEach(p=>{if(w.length<3&&p.a!==f.a&&!w.includes(p.a))w.push(p.a)});
+ return shuf([f.a,...w.slice(0,3)]);
+}
+const mk=(p,rev)=>({f:p,o:opts(p),rev});
+function draw(k){const m={main,home,learn,quiz,res,news};E("app").innerHTML=m[V.v]()+(["main","home","news"].includes(V.v)?nav():"");if(!k)window.scrollTo(0,0)}
+function render(k){draw(k);load()}
+function home(){
+ const n=dayNow(),r=rank();
+ let h=hdr("İmar Ustası","PLANLI ALANLAR İMAR YÖNETMELİĞİ");
+ if(!n)return h+`<div class="card c"><div class=big>☀️</div><h2>${grt()} Serkan!</h2><p>Her gün küçük kartlar, mini quiz ve XP. 14 günde ezberle, sonraki 10 günde testlerle pekiştir.</p><button class=btn data-a="start">Maceraya başla 🚀</button></div>`;
+ const d=Math.min(n,24),i=info(d),dn=Object.keys(S.done).length;
+ h+=`<div class=st><div><b>🔥 ${streak()}</b><small>GÜN SERİ</small></div><div><b>⭐ ${S.xp}</b><small>XP</small></div><div><b>${r[1].split(" ").pop()}</b><small>${r[1].replace(/ \S+$/,"").toUpperCase()}</small></div></div>`;
+ h+=n>24?`<div class="card c"><div class=big>🎓</div><h2>24 günü bitirdin!</h2><p class=mut>İstediğin günü yeniden oynayabilirsin.</p></div>`:
+ `<div class="card hero"><div class=ring style="--p:${dn/24*100}"><span>${i.e}</span></div><div class=eb>GÜN ${d} · ${d<=14?"EZBER":"TEST"}</div><h2>${i.t}</h2><button class=btn data-a="go" data-n="${d}">${S.done[d]?"Tekrar oyna 🔁":"Bugünün görevi: Başla!"}</button></div>`;
+ h+=`<div class=card><b style="font-family:Georgia,serif;font-size:18px">Yolculuk</b> <span class=mut>${dn}/24 gün</span><div class=bar><i style="width:${dn/24*100}%"></i></div><div class=grid>`;
+ for(let x=1;x<=24;x++){const un=x<=n||S.all,c=(S.done[x]?"done ":"")+(x==n?"now ":"")+(x>14?"test ":"")+(un?"":"lock");
+  h+=`<button class="t ${c}" ${un?`data-a="go" data-n="${x}"`:"disabled"}><b>${un?info(x).e:"🔒"}</b>${x}</button>`}
+ h+=`</div><p class=mut style="font-size:12px">Düz: ezber günleri · Kesikli: test günleri</p></div>`;
+ h+=notifCard();return h+`<div class=ft><label><input type=checkbox ${S.all?"checked":""} data-a="all"> Önizleme: tüm günleri aç</label><button data-a="reset">${V.rs?"Emin misin? Tekrar dokun":"Sıfırla"}</button></div>`;
+}
+const hd=()=>`<div class=top><button class=back data-a="home">←</button><span>${info(V.day).e} Gün ${V.day} · ${info(V.day).t}</span></div>`;
+function go(d){if(d<=14){V={v:"learn",day:d,i:0,show:0};render()}else startQuiz(d)}
+function learn(){
+ const F=D[V.day-1][2],f=F[V.i],last=V.i==F.length-1;
+ return hd()+`<div class=bar><i style="width:${V.i/F.length*100}%"></i></div><div class=card><span class=chip>Kart ${V.i+1}/${F.length}</span><h2>${f[0]}</h2>`+
+ (V.show?`<div class=ans>${f[1]}</div>${f[2]?`<div class=tip>💡 ${f[2]}</div>`:""}<button class=btn data-a="nc">${last?"Mini quize geç 🎮":"Anladım, sıradaki →"}</button>`:
+ `<p class=mut>Önce kendin tahmin et, sonra bak!</p><button class=btn data-a="show">Cevabı göster 👀</button>`)+`</div>`;
+}
+function nextCard(){if(V.i==D[V.day-1][2].length-1)startQuiz(V.day);else{V.i++;V.show=0;render()}}
+function startQuiz(d){
+ let qs;
+ if(d<=14){const i=d-1;qs=shuf([...P.filter(p=>p.d==i).map(p=>mk(p)),...shuf(P.filter(p=>p.d<i)).slice(0,3).map(p=>mk(p,1))])}
+ else qs=shuf(P).slice(0,10).map(p=>mk(p));
+ V={v:"quiz",day:d,qs,qi:0,ok:0,n:qs.length,pick:null};render();
+}
+function quiz(){
+ const q=V.qs[V.qi],p=V.pick!=null,good=p&&q.o[V.pick]==q.f.a;
+ let h=hd()+`<div class=bar><i style="width:${V.qi/V.qs.length*100}%"></i></div><div class=card><span class=chip>${q.rev?"🔁 Tekrar":q.retry?"🔂 Bir daha dene":"Soru "+(V.qi+1)}</span><h2>${q.f.q}</h2>`;
+ q.o.forEach((o,i)=>{const c=p?(o==q.f.a?"ok":i==V.pick?"no":""):"";h+=`<button class="opt ${c}" ${p?"disabled":`data-a="pick" data-n="${i}"`}><i class=lt>${"ABCD"[i]}</i>${o}</button>`});
+ if(p){h+=`<p><b>${good?["Süper! 🎯","Aynen öyle! ⭐","Mimar gözü! 👀","Harika! 🔥"][V.qi%4]:"Olsun, bir daha karşına çıkacak 💪"}</b></p>`+(q.f.t?`<div class=tip>💡 ${q.f.t}</div>`:"")+`<button class=btn data-a="next">Devam →</button>`}
+ return h+`</div>`;
+}
+function pick(i){const q=V.qs[V.qi];if(V.pick!=null)return;V.pick=i;
+ if(q.o[i]==q.f.a){if(!q.retry)V.ok++}else if(!q.retry)V.qs.push({...q,retry:1,rev:0,o:shuf(q.o)});render(1)}
+function next(){V.pick=null;V.qi++;V.qi>=V.qs.length?finish():render()}
+function finish(){
+ const first=!S.done[V.day],r=V.ok/V.n;
+ V.gain=first?V.ok*10+(r==1?20:0)+(V.day<=14?10:0):V.ok*2;S.xp+=V.gain;S.done[V.day]=1;save();V.v="res";render();if(r>=.7)boom();
+}
+function res(){
+ const r=V.ok/V.n;
+ return `<div class="card c"><div class=big>${r==1?"🏆":r>=.7?"🎉":r>=.4?"💪":"🌱"}</div><h2>${V.ok}/${V.n} ilk denemede doğru</h2><p>${r==1?"Kusursuz! Bugünün ustası sensin.":r>=.7?"Harika gidiyorsun!":"Yarın daha iyi olacak. İstersen hemen tekrar oyna."}</p><div class=row><span class=chip>+${V.gain} XP</span><span class=chip>🔥 ${streak()} gün seri</span></div><p>${rank()[1]}</p><button class=btn data-a="go" data-n="${V.day}">Tekrar oyna 🔁</button><button class="btn alt" data-a="home">Ana sayfa</button></div>`;
+}
+function boom(){for(let i=0;i<26;i++){const s=document.createElement("span");s.className="cf";s.textContent=["🎉","⭐","🏗️","📐","✨"][i%5];s.style.left=Math.random()*95+"vw";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}}
+const LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+async function plan(){
+ if(!LN)return "web";
+ const p=await LN.requestPermissions();if(p.display!="granted")return "no";
+ try{const q=await LN.getPending();if(q.notifications.length)await LN.cancel({notifications:q.notifications})}catch(e){}
+ const st=S.nf||2,f=shuf(P),L=[];let k=0;
+ for(let h=8;h<=(st==1?21:20);h+=st,k++){const x=f[k],g=D[x.d],m=h==8;
+  const body=(m?"Bugünün görevi seni bekliyor 🏗️\n\n":"")+x.q+"\n👉 "+x.a+(x.t?"\n💡 "+x.t:"");
+  L.push({id:100+k,title:m?"☀️ Günaydın Serkan!":g[0]+" "+g[1],body,largeBody:body,summaryText:"İmar Ustası",schedule:{on:{hour:h,minute:0},allowWhileIdle:true}})}
+ const wk=S.work||"09:00",[WH,WM]=wk.split(":").map(Number);let t=((WH*60+WM-75)%1440+1440)%1440;const y=f[20],wb=`${wk} işbaşı. Yola çıkmadan bir bilgi notu:\n${y.q}\n👉 ${y.a}`;
+ L.push({id:99,title:"⏰ İşe 1 saat 15 dakika kaldı",body:wb,largeBody:wb,summaryText:"İmar Ustası",schedule:{on:{hour:Math.floor(t/60),minute:t%60},allowWhileIdle:true}});
+ await LN.schedule({notifications:L});return "ok";
+}
+function setNf(n){S.nf=n;save();plan().then(r=>{V.nm=r=="ok"?"✅ Bildirimler açıldı!":"İzin verilmedi. Telefon ayarlarından bildirimlere izin ver.";render(1)}).catch(()=>{V.nm="Bildirim kurulamadı.";render(1)})}
+function notifCard(){
+ const b="border:0;color:var(--ink);font-family:inherit;padding:8px 14px";
+ return `<div class=card><b>🔔 Bildirim notları</b><p class=mut>${LN?(S.nf?`08:00’den akşama kadar her ${S.nf} saatte bir emojili bilgi notu geliyor.`:"Ekranına şık bir bilgi notu düşsün."):"Bildirimler sadece telefona kurulan uygulamada (APK) çalışır."}</p>${V.nm?`<p><b>${V.nm}</b></p>`:""}${LN?`<div class=row style="align-items:center"><label class=mut>💼 İş başlangıcı <input type=time value="${S.work||"09:00"}" data-a="work" style="background:var(--tip);color:var(--ac);border:0;border-radius:10px;padding:6px 8px;font:700 14px system-ui,sans-serif"></label></div><p class=mut style="font-size:13px">İşe 1 saat 15 dakika kala bildirim gelir.</p><div class=row><button class=chip style="${b}" data-a="nf" data-n="2">⏰ 2 saatte bir</button><button class=chip style="${b}" data-a="nf" data-n="1">⚡ Her saat</button></div>`:""}</div>`;
+}
+const CI={"Elazığ":[38.67,39.22],"İstanbul":[41.01,28.98],"Ankara":[39.93,32.86],"İzmir":[38.42,27.14],"Bursa":[40.19,29.06],"Antalya":[36.89,30.71],"Konya":[37.87,32.48],"Trabzon":[41.0,39.72],"Diyarbakır":[37.91,40.22],"Malatya":[38.35,38.31]};
+const FEEDS={arch:["https://www.dezeen.com/architecture/feed/","https://www.archdaily.com/feed"],tr:["https://www.trthaber.com/sondakika.rss","https://www.aa.com.tr/tr/rss/default?cat=guncel"],world:["https://rss.dw.com/xml/rss-tur-all","https://feeds.bbci.co.uk/turkce/rss.xml"]};
+let N={},L={};try{N=JSON.parse(localStorage.getItem("imarN")||"{}")}catch(e){}
+const saveN=()=>{try{localStorage.setItem("imarN",JSON.stringify(N))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const g=(i,t)=>{const e=i.querySelector(t);return e?e.textContent.trim():""};
+const grt=()=>{const h=new Date().getHours();return h<12?"Günaydın":h<18?"İyi günler":"İyi akşamlar"};
+const eff=()=>S.theme||(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+const applyTheme=()=>document.documentElement.setAttribute("data-theme",eff());
+const hdr=(t,sub)=>`<div class=hd><div><div class=eb>${sub}</div><h1>${t}</h1></div><button class=th data-a="theme" aria-label="Tema">${eff()=="dark"?"☀️":"🌙"}</button></div>`;
+const TABS=[["main","🏠","Ana sayfa"],["home","📚","Ezber"],["news","📰","Haberler"]];
+const nav=()=>`<div class=nav><div class=nv>${TABS.map(t=>`<button class="${V.v==t[0]?"on":""}" data-a="tab" data-t="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join("")}</div></div>`;
+const ref=()=>{if(V.v=="main"||V.v=="news")draw(1)};
+function load(){if(V.v=="main"){wx();feed("arch")}else if(V.v=="news")feed(V.ns||"tr")}
+async function feed(k){
+ const c=N[k];if(L[k]||(c&&Date.now()-c.t<6e5)||Date.now()-(N[k+"f"]||0)<6e4)return;
+ L[k]=1;ref();let ok=0;
+ for(const u of FEEDS[k]){try{const r=await fetch(u),x=new DOMParser().parseFromString(await r.text(),"text/xml");
+  const it=[...x.querySelectorAll("item")].slice(0,10).map(i=>({t:g(i,"title"),l:g(i,"link"),d:g(i,"pubDate")})).filter(i=>i.t&&i.l);
+  if(it.length){N[k]={t:Date.now(),items:it};ok=1;break}}catch(e){}}
+ if(!ok)N[k+"f"]=Date.now();L[k]=0;saveN();ref();
+}
+async function wx(){
+ const city=S.city||"Elazığ",c=CI[city],w=N.w;
+ if(L.w||(w&&w.city==city&&Date.now()-w.t<18e5)||Date.now()-(N.wf||0)<6e4)return;
+ L.w=1;ref();
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c[0]}&longitude=${c[1]}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=3`);
+  const d=await r.json();if(!d.current)throw 0;N.w={city,t:Date.now(),d}}catch(e){N.wf=Date.now()}
+ L.w=0;saveN();ref();
+}
+const WX=[[[0],"☀️","Açık"],[[1,2],"⛅","Parçalı bulutlu"],[[3],"☁️","Kapalı"],[[45,48],"🌫️","Sisli"],[[51,53,55,56,57],"🌦️","Çisenti"],[[61,63,65,66,67,80,81,82],"🌧️","Yağmurlu"],[[71,73,75,77,85,86],"❄️","Karlı"],[[95,96,99],"⛈️","Gök gürültülü"]];
+const wi=c=>WX.find(x=>x[0].includes(c))||[0,"🌡️","—"];
+function wxCard(){
+ const city=S.city||"Elazığ",w=N.w&&N.w.city==city?N.w.d:null;
+ const sel=`<select class=sel data-a="city">${Object.keys(CI).map(k=>`<option${k==city?" selected":""}>${k}</option>`).join("")}</select>`;
+ if(!w)return `<div class=card><div class=hd2><b class=sf>Hava durumu</b>${sel}</div><p class=mut>${L.w?"Yükleniyor…":"Hava durumu alınamadı. İnternet bağlantını kontrol et."}</p>${L.w?"":`<button class="btn alt" data-a="retry" data-k="w">Tekrar dene</button>`}</div>`;
+ const c=w.current,i=wi(c.weather_code),r=Math.round;
+ const tip=c.temperature_2m<5?"🧊 Don riski: beton dökümünde önlem al.":c.weather_code>=51?"🌧️ Yağış var: açık şantiye işlerini ertele.":c.wind_speed_10m>40?"💨 Rüzgâr güçlü: iskele ve vinç işlerinde dikkat.":"👷 Şantiye için uygun bir gün.";
+ const days=w.daily.time.map((t,k)=>`<div>${k?new Date(t).toLocaleDateString("tr-TR",{weekday:"short"}):"Bugün"}<b>${wi(w.daily.weather_code[k])[1]}</b>${r(w.daily.temperature_2m_max[k])}° / ${r(w.daily.temperature_2m_min[k])}°</div>`).join("");
+ return `<div class=card><div class=hd2><b class=sf>Hava durumu</b>${sel}</div><div class=wxm><span class=e>${i[1]}</span><div><div class=tp>${r(c.temperature_2m)}°</div><div class=mut>${i[2]} · hissedilen ${r(c.apparent_temperature)}° · rüzgâr ${r(c.wind_speed_10m)} km/s</div></div></div><div class=days>${days}</div><div class=tip>${tip}</div></div>`;
+}
+function newsList(k){
+ const c=N[k];
+ if(!c)return L[k]?`<p class=mut>Yükleniyor…</p>`:`<p class=mut>Haberler alınamadı. İnternet bağlantını kontrol et.</p><button class="btn alt" data-a="retry" data-k="${k}">Tekrar dene</button>`;
+ return c.items.slice(0,k=="arch"?5:10).map(i=>{let h="";try{h=new URL(i.l).hostname.replace("www.","")}catch(e){}
+  const d=i.d?new Date(i.d):null,tm=d&&!isNaN(d)?d.toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+  return `<button class=ni data-a="open" data-u="${esc(i.l)}"><b>${esc(i.t)}</b><small>${esc(h)}${tm?" · "+tm:""}</small></button>`}).join("");
+}
+function main(){
+ const n=dayNow(),d=Math.min(n,24),i=n?info(d):null;
+ return hdr(grt()+" Serkan","BUGÜN")+wxCard()+
+ `<div class=card><div class=eb>BUGÜNÜN GÖREVİ</div>${n?`<h2>${i.e} Gün ${d} · ${i.t}</h2><button class=btn data-a="go" data-n="${d}">${S.done[d]?"Tekrar oyna 🔁":"Başla"}</button>`:`<h2>24 günlük yolculuk seni bekliyor</h2><button class=btn data-a="tab" data-t="home">Ezbere git</button>`}</div>`+
+ `<div class=card><div class=hd2><b class=sf>🏛️ Mimarlık haberleri</b></div>${newsList("arch")}</div>`;
+}
+function news(){const k=V.ns||"tr";return hdr("Haberler","GÜNLÜK ÖZET")+`<div class=seg><button class="${k=="tr"?"on":""}" data-a="ns" data-k="tr">🇹🇷 Türkiye</button><button class="${k=="world"?"on":""}" data-a="ns" data-k="world">🌍 Dünya</button></div><div class=card>${newsList(k)}</div><button class="btn alt" data-a="retry" data-k="${k}">↻ Yenile</button>`}
+E("app").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a,n=+b.dataset.n;
+ if(a=="start"){S.start=mid();save();render()}
+ else if(a=="go")go(n);else if(a=="home"){V={v:"home"};render()}
+ else if(a=="nc")nextCard();else if(a=="show"){V.show=1;render(1)}
+ else if(a=="pick")pick(n);else if(a=="next")next();else if(a=="nf")setNf(n);
+ else if(a=="tab"){V={v:b.dataset.t,ns:V.ns};render()}
+ else if(a=="ns"){V.ns=b.dataset.k;render()}
+ else if(a=="theme"){S.theme=eff()=="dark"?"light":"dark";save();applyTheme();render(1)}
+ else if(a=="retry"){const k=b.dataset.k;if(k=="w"){N.wf=0;if(N.w)N.w.t=0}else{N[k+"f"]=0;if(N[k])N[k].t=0}render(1)}
+ else if(a=="open"){const B=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Browser,u=b.dataset.u;if(u)B?B.open({url:u}):window.open(u,"_blank")}
+ else if(a=="reset"){if(V.rs){S={start:null,done:{},xp:0,all:false};save();V={v:"home"}}else V.rs=1;render()}});
+E("app").addEventListener("change",e=>{const a=e.target.dataset.a;if(a=="all"){S.all=e.target.checked;save();render()}else if(a=="city"){S.city=e.target.value;save();render(1)}else if(a=="work"){S.work=e.target.value||"09:00";save();if(S.nf)plan().then(()=>{V.nm="✅ İş saati güncellendi";render(1)}).catch(()=>{})}});
+applyTheme();render();if(S.nf)plan().catch(()=>{});
+</script></body></html>
